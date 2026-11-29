@@ -120,6 +120,7 @@ textarea.inp{min-height:96px;resize:vertical;font-family:"Patrick Hand",cursive;
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .btn{border:0;cursor:pointer;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--blue2);color:#fff;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
 .btn:disabled{opacity:.6;cursor:wait}
+#send{margin-left:auto}
 .btn.ghost{background:var(--tint);color:var(--deep)}
 .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .postcard{margin-top:16px;border-radius:18px;padding:12px;background:conic-gradient(var(--blue) 25%,#f4f8fd 0 50%,var(--blue) 0 75%,#f4f8fd 0) 0 0/28px 28px;transition:transform .8s cubic-bezier(.5,-.3,.6,1),opacity .8s}
@@ -138,6 +139,28 @@ textarea.inp{min-height:96px;resize:vertical;font-family:"Patrick Hand",cursive;
 .thanks{text-align:center;padding:10px 0 4px}
 .thanks .script{font-size:38px;color:var(--deep)}
 .thanks p{font-family:"Patrick Hand",cursive;font-size:19px;color:var(--soft);margin:6px 0 12px}
+
+/* phong bì mở hộp thư */
+.envwrap{display:grid;justify-items:center;align-items:end;height:150px;position:relative}
+.env{position:relative;width:140px;height:92px}
+.env>i{position:absolute;inset:0;border-radius:10px}
+.env .back{background:var(--blue2)}
+.env .letter{inset:10px 14px auto;height:74px;background:var(--paper);border-radius:6px;box-shadow:0 4px 10px -4px rgba(0,0,0,.25);
+  background-image:linear-gradient(var(--blue) 0 0),linear-gradient(var(--blue) 0 0),linear-gradient(var(--blue) 0 0);
+  background-size:60% 3px,70% 3px,40% 3px;background-position:14px 16px,14px 28px,14px 40px;background-repeat:no-repeat;
+  transition:transform .55s cubic-bezier(.3,1.5,.5,1) .4s}
+.env .front{background:var(--blue);clip-path:polygon(0 28%,50% 66%,100% 28%,100% 100%,0 100%)}
+.env .flap{bottom:auto;height:62%;background:#7ea5da;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;transform-origin:top;transition:transform .45s ease}
+.env .heart{inset:auto;left:50%;top:50%;width:22px;height:22px;margin:-6px 0 0 -11px;border-radius:0;z-index:4;transition:opacity .2s}
+.env .heart svg{width:100%;height:100%;fill:#fffdf7}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .heart{opacity:0}
+.env.open .letter{transform:translateY(-50px)}
+.env .back{z-index:0}.env .letter{z-index:1}.env .front{z-index:2}.env .flap{z-index:3}
+.spark{position:absolute;left:50%;top:62%;font:700 18px/1 "Patrick Hand",cursive;color:var(--blue2);pointer-events:none;animation:burst .9s ease-out forwards}
+@keyframes burst{from{transform:translate(-50%,-50%) scale(.3);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--rot));opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.92) rotate(-2deg)}60%{opacity:1}}
+.mailbody{animation:rise .6s cubic-bezier(.2,.9,.3,1.15)}
 
 /* cuối trang */
 .end{text-align:center;padding:4px 0 0;position:relative}
@@ -314,7 +337,7 @@ textarea.inp{min-height:96px;resize:vertical;font-family:"Patrick Hand",cursive;
 
     <footer class="end">
       <h2 class="script">hẹn gặp nhé!</h2>
-      <p class="sig">— Thuỳ Dương —</p>
+      <p class="sig">— Chu Dương —</p>
       <button class="owner" type="button" id="owner" aria-label="Hộp thư của Dương"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8l11 5 9-4.1V15h2V8zM5 12.2V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.2z"/></svg></button>
     </footer>
   </div>
@@ -381,6 +404,34 @@ textarea.inp{min-height:96px;resize:vertical;font-family:"Patrick Hand",cursive;
 
   /* hộp thư */
   const mail = $('#mail');
+  const summary = mail.querySelector('summary');
+  let busy = false;
+  summary.addEventListener('click', e => {
+    if (mail.open || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    e.preventDefault();
+    if (busy) return; busy = true;
+    const wrap = document.createElement('div'); wrap.className = 'envwrap'; wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = '<div class="env"><i class="back"></i><i class="letter"></i><i class="front"></i><i class="flap"></i><i class="heart"><svg viewBox="0 0 24 24"><path d="M12 21 4.5 13.6A4.8 4.8 0 0 1 12 7.4a4.8 4.8 0 0 1 7.5 6.2z"/></svg></i></div>';
+    mail.before(wrap); mail.style.display = 'none';
+    const env = wrap.firstChild;
+    requestAnimationFrame(() => requestAnimationFrame(() => env.classList.add('open')));
+    setTimeout(() => {
+      const marks = ['♥', '✦', '♡', '✧', '•'];
+      for (let i = 0; i < 12; i++) {
+        const a = i / 12 * Math.PI * 2, d = 60 + Math.random() * 40;
+        const sp = document.createElement('span'); sp.className = 'spark'; sp.textContent = marks[i % marks.length];
+        sp.style.setProperty('--dx', Math.cos(a) * d + 'px');
+        sp.style.setProperty('--dy', Math.sin(a) * d * .7 - 20 + 'px');
+        sp.style.setProperty('--rot', (Math.random() * 120 - 60) + 'deg');
+        wrap.append(sp);
+      }
+    }, 650);
+    setTimeout(() => {
+      wrap.remove(); mail.style.display = '';
+      mail.open = true; busy = false;
+      mail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 1350);
+  });
   $('#closeMail').addEventListener('click', () => { mail.open = false; });
   const nm = $('#nm'), msg = $('#msg'), pMsg = $('#pMsg'), pFrom = $('#pFrom'), pStamp = $('#pStamp'), toast = $('#toast');
   const ideas = [
