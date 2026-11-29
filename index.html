@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp mời tốt nghiệp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Patrick+Hand&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: dịu dàng, vui, tối giản — như một tấm thiệp tay
+IDEA: tấm thiệp giấy kem đặt trên khăn caro xanh màu nước, kèm mấy mẩu note dán băng keo và một hộp thư giấu kín
+PICTURE: ảnh tốt nghiệp như sticker viền trắng, chữ "graduate" viết tay
+COLOUR and TYPE: kem #f8f3e6, xanh nước #9fbde3 / #5f8fcf, mực than; Dancing Script + Patrick Hand + Be Vietnam Pro
+LAYOUT: điện thoại 1 cột; laptop 2 cột — thiệp ảnh đứng yên bên trái, nội dung cuộn bên phải
+*/
+:root{color-scheme:light;--cream:#f8f3e6;--paper:#fffdf7;--blue:#9fbde3;--blue2:#5f8fcf;--deep:#2f4f7f;--tint:#eef4fc;--ink:#33363d;--soft:#6b7280}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+p,h1,h2{text-wrap:balance}
+
+.checks{position:fixed;inset:-40px;z-index:0;pointer-events:none;
+  background:conic-gradient(rgba(130,168,220,.55) 25%,transparent 0 50%,rgba(130,168,220,.55) 0 75%,transparent 0) 0 0/112px 112px;filter:url(#wc)}
+.checks::after{content:"";position:absolute;inset:0;background:conic-gradient(rgba(95,143,207,.16) 25%,transparent 0 50%,rgba(95,143,207,.1) 0 75%,transparent 0) 9px 7px/112px 112px}
+
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:32px 18px 56px;display:grid;gap:24px}
+.paper{background:var(--paper);border-radius:22px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -18px rgba(47,79,127,.35)}
+
+/* thiệp ảnh */
+.hero{padding:28px 24px 30px;text-align:center;position:relative}
+.script{font-family:"Dancing Script",cursive;font-weight:700;line-height:1.05;margin:0}
+.hero h1{font-size:clamp(58px,15vw,84px);letter-spacing:-1px}
+.hero h1 span{display:inline-block;animation:float 4s ease-in-out infinite}
+.photo{width:min(76%,290px);margin:16px auto 0;position:relative;transform:rotate(-3deg)}
+.photo img{display:block;width:100%;aspect-ratio:839/1300;object-fit:cover;border:8px solid #fff;border-radius:18px;box-shadow:0 10px 24px -10px rgba(47,79,127,.5)}
+.photo .tape{top:-12px;left:50%;margin-left:-38px;transform:rotate(4deg)}
+.badge{position:absolute;right:-22px;bottom:22px;width:76px;height:76px;border-radius:50%;background:var(--blue2);color:#fff;display:grid;place-items:center;text-align:center;font:700 17px/1.05 "Patrick Hand",cursive;transform:rotate(12deg);box-shadow:0 6px 14px -6px rgba(0,0,0,.4);border:3px dashed rgba(255,255,255,.6);background-clip:padding-box}
+.lead{font-family:"Patrick Hand",cursive;font-size:21px;line-height:1.35;color:var(--soft);margin:22px auto 4px;max-width:20em}
+.name{font-size:clamp(40px,10vw,52px);color:var(--deep)}
+
+/* cột nội dung */
+.side{display:grid;gap:24px;align-content:start}
+.block{padding:22px}
+.h2{font-size:34px;color:var(--ink);margin:0 0 14px}
+.k{font-size:13px;color:var(--soft);margin:0}
+
+/* đếm ngược */
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cell{background:var(--tint);border-radius:16px;padding:12px 4px 8px;text-align:center}
+.cell b{display:block;font:700 clamp(28px,7vw,40px)/1 "Be Vietnam Pro";color:var(--deep);font-variant-numeric:tabular-nums}
+.cell span{font-family:"Patrick Hand",cursive;font-size:17px;color:var(--soft)}
+.countnote{font-family:"Patrick Hand",cursive;font-size:19px;color:var(--soft);margin:12px 0 0;text-align:center}
+
+/* thông tin */
+.info{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--tint);border-radius:16px;padding:14px}
+.ico{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.ico svg{width:22px;height:22px;stroke:var(--blue2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.v{font-weight:600;margin:0;line-height:1.35}
+.slots{display:grid;gap:8px;margin-top:10px}
+.slot{background:#fff;border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.slot time{font-weight:700;color:var(--deep);white-space:nowrap;font-variant-numeric:tabular-nums}
+.slot span{font-size:14px;color:var(--soft);line-height:1.4}
+.slot.best{box-shadow:inset 0 0 0 2px var(--blue)}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:42px;padding:8px 16px;border-radius:999px;background:var(--blue2);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.pill svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fine{font-family:"Patrick Hand",cursive;font-size:18px;color:var(--soft);margin:14px 2px 0;text-align:center}
+
+/* note */
+.notesec{padding-top:10px}
+.pillh{display:block;width:fit-content;margin:0 auto 26px;background:var(--paper);padding:6px 24px 8px;border-radius:999px;box-shadow:0 8px 20px -14px rgba(47,79,127,.5)}
+.notes{display:grid;gap:26px;padding:0 4px}
+.note{position:relative;background:var(--paper);border-radius:16px;padding:26px 20px 22px;font-family:"Patrick Hand",cursive;font-size:21px;line-height:1.4;box-shadow:0 14px 30px -18px rgba(47,79,127,.55);opacity:0;transform:translateY(24px) rotate(var(--r,0deg));transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.note.in{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}
+.note:nth-child(1){--r:-1.4deg}.note:nth-child(2){--r:1.4deg}.note:nth-child(3){--r:1deg}.note:nth-child(4){--r:-1deg}
+.note p{margin:0;text-wrap:pretty}
+.tape{position:absolute;width:76px;height:22px;background:rgba(159,189,227,.7);top:-10px;left:22px;transform:rotate(-6deg);border-radius:2px}
+.note:nth-child(even) .tape{left:auto;right:24px;transform:rotate(7deg)}
+.num{font-family:"Dancing Script",cursive;font-weight:700;color:var(--blue2);font-size:20px;display:block}
+.q{color:var(--deep);background:linear-gradient(transparent 60%,rgba(159,189,227,.55) 0)}
+.small{font-size:17px;color:var(--soft)}
+.wave{display:inline-block;color:var(--blue2);white-space:nowrap}
+.wave i{font-style:normal;display:inline-block;animation:bob 1.6s ease-in-out infinite}
+
+/* hộp quà */
+.giftrow{display:flex;align-items:center;gap:12px;margin-top:10px}
+.giftbtn{all:unset;cursor:pointer;flex:none;width:64px;height:64px;-webkit-tap-highlight-color:transparent}
+.giftbtn:focus-visible{outline:3px solid var(--blue2);border-radius:12px}
+.giftbtn svg{width:100%;height:100%;overflow:visible}
+.giftbtn .lid{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 40%}
+.giftbtn.shake{animation:shake .5s}
+.giftbtn.peek .lid{transform:translateY(-10px) rotate(-10deg)}
+.secret{color:var(--deep);font-size:19px;margin:0}
+
+/* hộp thư giấu kín */
+.mail{border-radius:22px}
+.mail summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;margin:0 auto;padding:10px 18px;min-height:44px;border-radius:999px;border:1.5px dashed var(--blue);background:rgba(255,253,247,.85);font-family:"Patrick Hand",cursive;font-size:19px;color:var(--deep);transition:transform .2s}
+.mail summary::-webkit-details-marker{display:none}
+.mail summary:hover{transform:rotate(-2deg) scale(1.03)}
+.mail summary svg{width:22px;height:22px;stroke:var(--blue2);fill:none;stroke-width:1.8;stroke-linejoin:round}
+.mail[open] summary{display:none}
+.mailbody{padding:22px;animation:unfold .45s cubic-bezier(.2,.8,.2,1)}
+.mailhead{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.x{border:0;background:var(--tint);color:var(--deep);width:40px;height:40px;border-radius:50%;cursor:pointer;flex:none;font-size:20px;line-height:1}
+.form{display:grid;gap:12px}
+label.k{display:block;margin-bottom:4px}
+.inp{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid #d8e3f2;background:#fff;min-height:46px}
+textarea.inp{min-height:96px;resize:vertical;font-family:"Patrick Hand",cursive;font-size:20px;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--tint);color:var(--deep);font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--blue2);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:0;cursor:pointer;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--blue2);color:#fff;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:var(--tint);color:var(--deep)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.postcard{margin-top:16px;border-radius:18px;padding:12px;background:conic-gradient(var(--blue) 25%,#f4f8fd 0 50%,var(--blue) 0 75%,#f4f8fd 0) 0 0/28px 28px;transition:transform .8s cubic-bezier(.5,-.3,.6,1),opacity .8s}
+.postcard.fly{transform:translate(60%,-120%) rotate(18deg) scale(.4);opacity:0}
+.postcard .pin{background:var(--paper);border-radius:12px;padding:16px 18px;font-family:"Patrick Hand",cursive;font-size:21px;line-height:1.4}
+.postcard .to{color:var(--soft);font-size:17px;margin:0}
+.postcard .msg{margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.postcard .from{text-align:right;color:var(--deep);margin:0}
+.cardtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap-reverse}
+.to #pTo{outline:none;border-bottom:1.5px dashed transparent;cursor:text;padding:0 2px;transition:border-color .2s}
+.to:hover #pTo,#pTo:focus{border-color:var(--blue)}
+#pTo:focus{color:var(--ink)}
+.pen{width:14px;height:14px;fill:none;stroke:var(--blue2);stroke-width:2;stroke-linejoin:round;margin-left:4px;vertical-align:-1px;opacity:.7}
+.stamp{display:block;width:fit-content;margin:0 0 0 auto;font-size:13px;font-family:"Be Vietnam Pro";font-weight:600;color:var(--blue2);border:2px dashed var(--blue);border-radius:8px;padding:2px 8px;transform:rotate(4deg);text-align:center;line-height:1.3}
+.toast{font-family:"Patrick Hand",cursive;font-size:19px;color:var(--deep);min-height:1.4em;margin:10px 0 0;text-align:center}
+.thanks{text-align:center;padding:10px 0 4px}
+.thanks .script{font-size:38px;color:var(--deep)}
+.thanks p{font-family:"Patrick Hand",cursive;font-size:19px;color:var(--soft);margin:6px 0 12px}
+
+/* cuối trang */
+.end{text-align:center;padding:4px 0 0;position:relative}
+.end .script{font-size:46px;color:var(--ink)}
+.end .sig{font-family:"Patrick Hand",cursive;font-size:20px;color:var(--soft);margin:4px 0 0}
+.owner{border:0;background:none;cursor:pointer;padding:10px;margin-top:6px;opacity:.28;transition:opacity .2s}
+.owner:hover,.owner:focus-visible{opacity:.8}
+.owner svg{width:20px;height:20px;fill:var(--deep)}
+
+/* hộp thư của chủ thiệp */
+.modal{position:fixed;inset:0;z-index:10;background:rgba(47,79,127,.35);display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.sheet{width:min(560px,100%);max-height:min(86vh,760px);overflow:auto;padding:22px;border-radius:22px;background:var(--paper)}
+.wish{background:var(--tint);border-radius:14px;padding:12px 14px;margin-top:10px}
+.wish .msg{font-family:"Patrick Hand",cursive;font-size:20px;line-height:1.4;margin:2px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.wish .meta{font-size:13px;color:var(--soft);margin:0}
+
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes shake{20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+@keyframes unfold{from{opacity:0;transform:translateY(-10px) scale(.97)}}
+
+/* máy tính bảng */
+@media (min-width:600px) and (max-width:899px){.wrap{max-width:600px;padding-top:44px}}
+/* laptop: 2 cột, thiệp ảnh đứng yên */
+@media (min-width:900px){
+  .wrap{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:36px;align-items:start;padding:48px 32px 64px}
+  .hero{position:sticky;top:24px;padding:24px 24px 26px}
+  .hero h1{font-size:clamp(54px,8.5vh,80px)}
+  .photo{width:clamp(170px,calc((100vh - 380px) * .62),290px)}
+  .lead{margin-top:16px}
+  .side{gap:28px}
+  .slots{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px}
+  .block,.mailbody{padding:26px 28px}
+}
+@media (min-width:900px) and (max-height:620px){.hero{position:static}}
+@media (max-width:360px){.cell span{font-size:15px}.badge{right:-12px;width:68px;height:68px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.note{opacity:1;transform:rotate(var(--r,0deg))}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wc"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+</svg>
+<div class="checks" aria-hidden="true"></div>
+
+<div class="wrap">
+  <section class="hero paper">
+    <h1 class="script"><span>graduate</span></h1>
+    <figure class="photo" style="margin-bottom:0">
+      <span class="tape"></span>
+      <img src="photo.jpg" alt="Chu Thuỳ Dương trong lễ phục tốt nghiệp, giơ hai tay hình chữ V">
+      <span class="badge">ra trường<br>rồi nè!</span>
+    </figure>
+    <p class="lead">Trân trọng mời bạn tới chung vui ngày tốt nghiệp của</p>
+    <p class="script name">Chu Thuỳ Dương</p>
+  </section>
+
+  <div class="side">
+    <section class="block paper" aria-labelledby="t-info">
+      <h2 class="script h2" id="t-info">hẹn nhau ở đâu?</h2>
+      <div class="info">
+        <div class="row">
+          <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <div>
+            <p class="k">Thời gian</p>
+            <p class="v">Chủ nhật, 13/12/2026</p>
+            <div class="slots">
+              <div class="slot best"><time>12:00 – 13:30</time><span>Giờ này đẹp nà, ghé sớm nhen! :333</span></div>
+              <div class="slot"><time>Sau 17:00</time><span>Xong lễ rùi nè!</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <div>
+            <p class="k">Địa điểm</p>
+            <p class="v">Trung tâm Hội nghị Quốc gia</p>
+            <a class="pill" href="https://maps.app.goo.gl/UNuRZ9gz1Nb8BHPD9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3zM9 3v15M15 6v15"/></svg>Mở bản đồ</a>
+          </div>
+        </div>
+      </div>
+      <p class="fine">Sau 13:30 zô hội trường gòi, nên mình gặp nhau trước giờ đó nha!</p>
+    </section>
+
+    <section class="block paper" aria-labelledby="t-count">
+      <h2 class="script h2" id="t-count">còn bao lâu nữa nhỉ?</h2>
+      <div class="count">
+        <div class="cell"><b data-u="d">00</b><span>ngày</span></div>
+        <div class="cell"><b data-u="h">00</b><span>giờ</span></div>
+        <div class="cell"><b data-u="m">00</b><span>phút</span></div>
+        <div class="cell"><b data-u="s">00</b><span>giây</span></div>
+      </div>
+      <p class="countnote" id="countnote">tới 12:00 trưa Chủ nhật, 13/12/2026</p>
+    </section>
+
+    <section class="notesec" aria-labelledby="t-notes">
+      <h2 class="script h2 pillh" id="t-notes">vài lời nhỏ xíu</h2>
+      <div class="notes">
+        <article class="note">
+          <span class="tape"></span><span class="num">một.</span>
+          <p>Không cần quà cáp gì đâu nha. Chỉ cần bạn <span class="q">ghé qua chung vui</span> một chút là ngày hôm đó trọn vẹn lắm rồi.</p>
+        </article>
+        <article class="note">
+          <span class="tape"></span><span class="num">hai.</span>
+          <p>Bận quá không ghé được cũng không sao hết. Nghe đồn đâu đó trong tấm thiệp này có giấu <span class="q">một hộp thư nhỏ</span>…</p>
+        </article>
+        <article class="note">
+          <span class="tape"></span><span class="num">ba.</span>
+          <p>Tới sớm hay muộn, ở lâu hay ghé chút xíu đều được hết. <span class="q">Miễn bạn thấy thoải mái</span> là vui rồi.</p>
+        </article>
+        <article class="note">
+          <span class="tape"></span><span class="num">bốn.</span>
+          <p>Dương có chuẩn bị vài điều bất ngờ nho nhỏ. Là gì thì… <span class="wave" data-w="bí mật nhooo!"></span></p>
+          <div class="giftrow">
+            <button class="giftbtn" id="gift" type="button" aria-label="Lắc thử hộp bí mật">
+              <svg viewBox="0 0 84 84" aria-hidden="true">
+                <rect x="14" y="38" width="56" height="38" rx="5" fill="#9fbde3"/>
+                <rect x="38" y="38" width="8" height="38" fill="#fffdf7"/>
+                <g class="lid"><rect x="9" y="27" width="66" height="14" rx="4" fill="#5f8fcf"/><rect x="38" y="27" width="8" height="14" fill="#fffdf7"/>
+                <path d="M42 27c-6-12-20-12-16-3 2 4 10 3 16 3zM42 27c6-12 20-12 16-3-2 4-10 3-16 3z" fill="none" stroke="#2f4f7f" stroke-width="3" stroke-linejoin="round"/></g>
+              </svg>
+            </button>
+            <p class="secret" id="secret" aria-live="polite">lắc thử xem?</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <details class="mail" id="mail">
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>psst… hộp thư nhỏ ở đây nè</summary>
+      <div class="mailbody paper">
+        <div class="mailhead">
+          <h2 class="script h2" id="t-wish">gửi Dương một tấm bưu thiếp</h2>
+          <button class="x" type="button" id="closeMail" aria-label="Đóng hộp thư">×</button>
+        </div>
+        <div id="formWrap">
+          <form class="form" id="wishForm">
+            <div><label class="k" for="nm">Tên bạn</label><input class="inp" id="nm" maxlength="40" placeholder="who are youuuuu" autocomplete="name"></div>
+            <div>
+              <p class="k" style="margin-bottom:6px">Bạn sẽ…</p>
+              <div class="chips" id="chips" role="group" aria-label="Bạn sẽ tới không">
+                <button class="chip" type="button" data-v="Hẹn gặp lúc 12:00 nha!" aria-pressed="true">tới buổi trưa</button>
+                <button class="chip" type="button" data-v="Gặp sau lễ tung mũ nha!" aria-pressed="false">tới sau lễ</button>
+                <button class="chip" type="button" data-v="Gửi lời chúc từ xa" aria-pressed="false">chúc từ xa</button>
+              </div>
+            </div>
+            <div><label class="k" for="msg">Lời chúc</label><textarea class="inp" id="msg" maxlength="500" placeholder="thích nói j thì lói"></textarea></div>
+            <div class="btns">
+              <button class="btn ghost" type="button" id="dice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/></svg>Gợi ý lời chúc</button>
+              <button class="btn" type="submit" id="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Gửi</button>
+            </div>
+          </form>
+          <div class="postcard" id="card" aria-label="Xem trước bưu thiếp">
+            <div class="pin">
+              <div class="cardtop">
+                <p class="to"><span id="pTo" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Lời mở đầu, chạm để sửa">Gửi Thuỳ Dương,</span><svg class="pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></p>
+                <span class="stamp" id="pStamp">Hẹn gặp lúc 12:00 nha!</span>
+              </div>
+              <p class="msg" id="pMsg"></p>
+              <p class="from" id="pFrom">— một người bạn</p>
+            </div>
+          </div>
+          <p class="toast" id="toast" aria-live="polite"></p>
+        </div>
+        <div class="thanks" id="thanks" hidden>
+          <p class="script">đã gửi tới Dương!</p>
+          <p>Chỉ mình Dương đọc được thôi nha. Cảm ơn bạn nhiều lắm!</p>
+          <button class="btn ghost" type="button" id="again">Viết thêm tấm nữa</button>
+        </div>
+      </div>
+    </details>
+
+    <footer class="end">
+      <h2 class="script">hẹn gặp nhé!</h2>
+      <p class="sig">— Thuỳ Dương —</p>
+      <button class="owner" type="button" id="owner" aria-label="Hộp thư của Dương"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8l11 5 9-4.1V15h2V8zM5 12.2V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.2z"/></svg></button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="t-box">
+  <div class="sheet">
+    <div class="mailhead">
+      <h2 class="script h2" id="t-box">hộp thư của Dương</h2>
+      <button class="x" type="button" id="closeBox" aria-label="Đóng">×</button>
+    </div>
+    <form class="form" id="pinForm">
+      <div><label class="k" for="pin">Mã bí mật</label><input class="inp" id="pin" type="password" inputmode="numeric" autocomplete="off"></div>
+      <div class="btns"><button class="btn" type="submit" id="openBox">Mở hộp thư</button></div>
+    </form>
+    <p class="toast" id="boxMsg" aria-live="polite"></p>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script>
+{
+  /* ===== CẤU HÌNH: dán link Web app của Google Apps Script vào đây (xem HUONG-DAN.md) ===== */
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyVETsi3vfcMYlUiX2OErqNBMqnnFly-HB0jQZJ5bM1slvjtLnqScWfyUgfQaRk2-CQZw/exec';
+
+  const $ = s => document.querySelector(s);
+
+  document.querySelectorAll('.wave').forEach(w => {
+    w.innerHTML = w.dataset.w.split('').map((c, i) => `<i style="animation-delay:${i * .08}s">${c === ' ' ? '&nbsp;' : c}</i>`).join('');
+  });
+
+  /* đếm ngược tới 12:00 13/12/2026 giờ Việt Nam */
+  const start = Date.parse('2026-12-13T12:00:00+07:00');
+  const done = Date.parse('2026-12-13T19:00:00+07:00');
+  const cells = {}; document.querySelectorAll('[data-u]').forEach(b => cells[b.dataset.u] = b);
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const now = Date.now(), left = Math.max(0, start - now);
+    cells.d.textContent = pad(Math.floor(left / 864e5));
+    cells.h.textContent = pad(Math.floor(left / 36e5) % 24);
+    cells.m.textContent = pad(Math.floor(left / 6e4) % 60);
+    cells.s.textContent = pad(Math.floor(left / 1e3) % 60);
+    if (now >= done) $('#countnote').textContent = 'Lễ xong rồi. Cảm ơn mọi người thật nhiều!';
+    else if (now >= start) $('#countnote').textContent = 'Là hôm nay đó! Hẹn bạn ở Trung tâm Hội nghị Quốc gia.';
+  };
+  tick(); setInterval(tick, 1000);
+
+  /* note hiện dần */
+  const notes = document.querySelectorAll('.note');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+    notes.forEach(n => io.observe(n));
+  } else notes.forEach(n => n.classList.add('in'));
+
+  /* hộp bí mật: chỉ hé, không bao giờ mở */
+  const gift = $('#gift'), secret = $('#secret');
+  const lines = ['nghe lục cục gì đó…', 'hé được xíu thôi à', 'chưa tới lúc mở đâu nha', 'bí mật là bí mật!'];
+  let taps = 0;
+  gift.addEventListener('click', () => {
+    gift.classList.remove('shake', 'peek'); void gift.offsetWidth;
+    gift.classList.add(taps % 4 === 1 ? 'peek' : 'shake');
+    secret.textContent = lines[taps % lines.length]; taps++;
+  });
+
+  /* hộp thư */
+  const mail = $('#mail');
+  $('#closeMail').addEventListener('click', () => { mail.open = false; });
+  const nm = $('#nm'), msg = $('#msg'), pMsg = $('#pMsg'), pFrom = $('#pFrom'), pStamp = $('#pStamp'), toast = $('#toast');
+  const ideas = [
+    'Chúc mừng tân cử nhân! Chặng tiếp theo nhất định còn rực rỡ hơn nữa.',
+    'Bao nhiêu năm cố gắng đã thành tấm bằng rồi. Tự hào về Dương lắm luôn!',
+    'Chúc Dương luôn cười tươi như ảnh này, đi đâu cũng gặp người tốt.',
+    'Ra trường rồi nhớ vẫn giữ lửa, và giữ cả tụi mình nha.',
+    'Chúc mọi kế hoạch sắp tới đều suôn sẻ, mọi ước mơ đều thành thật.',
+    'Chúc mừng bà đã chính thức thoát kiếp deadline! Giờ tới kiếp đi làm nha kkk.',
+    'Tấm bằng thì có rồi, giờ chỉ còn thiếu lương nghìn đô nữa thôi. Chúc sớm có nha!',
+    'Ra trường rồi nhớ đi làm giàu, giàu rồi nhớ bao tui ăn lẩu nha!',
+    'Chúc mừng tân cử nhân xinh nhất cái hội trường hôm đó!',
+    'Từ nay hết bị điểm danh, hết chạy KPI môn học. Tự do muôn năm!',
+    'Chúc ngày nào cũng vui như ngày tung mũ, đi đâu cũng có người chụp ảnh đẹp cho.',
+    'Học xong rồi đó, giờ ngủ bù cho đã đi rồi tính tiếp nha.',
+    'Mũ tung lên trời rồi thì ước mơ cũng bay thật cao luôn nha!',
+    'Tốt nghiệp vui vẻ! Chúc sớm có job xịn, sếp hiền, đồng nghiệp dễ thương.',
+    'Bằng to cỡ nào cũng không to bằng nụ cười hôm nay. Chúc mừng nhaaa!'
+  ];
+  let idea = -1, stamp = 'Hẹn gặp lúc 12:00 nha!';
+  const render = () => {
+    pMsg.textContent = msg.value.trim() || 'Chúc mừng tốt nghiệp nha!';
+    pFrom.textContent = '— ' + (nm.value.trim() || 'một người bạn');
+    pStamp.textContent = stamp;
+  };
+  nm.addEventListener('input', render); msg.addEventListener('input', render);
+  const pTo = $('#pTo'), TO_DEFAULT = 'Gửi Thuỳ Dương,';
+  if (pTo.contentEditable !== 'plaintext-only') pTo.contentEditable = 'true';
+  pTo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pTo.blur(); } });
+  pTo.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData.getData('text') || '').replace(/\s+/g, ' ')); });
+  pTo.addEventListener('input', () => { if (pTo.textContent.length > 40) pTo.textContent = pTo.textContent.slice(0, 40); });
+  pTo.addEventListener('blur', () => { pTo.textContent = pTo.textContent.trim() || TO_DEFAULT; });
+  $('#chips').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+    stamp = c.dataset.v; render();
+  });
+  $('#dice').addEventListener('click', () => {
+    let i; do { i = Math.floor(Math.random() * ideas.length); } while (i === idea);
+    idea = i; msg.value = ideas[i]; render();
+  });
+
+  const send = $('#send'), card = $('#card');
+  $('#wishForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!msg.value.trim()) { toast.textContent = 'Viết vài chữ vào lời chúc đã nha!'; msg.focus(); return; }
+    if (!SCRIPT_URL) { toast.textContent = 'Hộp thư chưa được kết nối, bạn nhắn trực tiếp cho Dương nha.'; return; }
+    send.disabled = true; toast.textContent = 'Đang gửi…';
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ to: pTo.textContent.trim() || TO_DEFAULT, name: nm.value.trim(), come: stamp, msg: msg.value.trim() })
+      });
+      card.classList.add('fly');
+      setTimeout(() => {
+        $('#formWrap').hidden = true; $('#thanks').hidden = false;
+        card.classList.remove('fly'); toast.textContent = '';
+      }, 800);
+    } catch (err) {
+      toast.textContent = 'Gửi chưa được, bạn thử lại sau chút nha.';
+    } finally { send.disabled = false; }
+  });
+  $('#again').addEventListener('click', () => {
+    msg.value = ''; pTo.textContent = TO_DEFAULT; render();
+    $('#thanks').hidden = true; $('#formWrap').hidden = false; msg.focus();
+  });
+  render();
+
+  /* nút ẩn: hộp thư của Dương */
+  const modal = $('#modal'), list = $('#list'), boxMsg = $('#boxMsg');
+  const openModal = () => { modal.classList.add('on'); $('#pin').focus(); };
+  const closeModal = () => { modal.classList.remove('on'); list.textContent = ''; boxMsg.textContent = ''; $('#pin').value = ''; };
+  $('#owner').addEventListener('click', openModal);
+  $('#closeBox').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('on')) closeModal(); });
+
+  const fmt = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }); };
+  $('#pinForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    list.textContent = '';
+    if (!SCRIPT_URL) { boxMsg.textContent = 'Chưa dán SCRIPT_URL vào trang.'; return; }
+    boxMsg.textContent = 'Đang mở…';
+    try {
+      const r = await fetch(SCRIPT_URL + '?pin=' + encodeURIComponent($('#pin').value));
+      const data = await r.json();
+      if (!data.ok) { boxMsg.textContent = 'Sai mã rồi nha.'; return; }
+      boxMsg.textContent = data.rows.length ? `Có ${data.rows.length} tấm bưu thiếp` : 'Chưa có tấm nào, đợi xíu nha.';
+      data.rows.forEach(w => {
+        const el = document.createElement('div'); el.className = 'wish';
+        const m = document.createElement('p'); m.className = 'msg'; m.textContent = (w.to ? w.to + '\n' : '') + w.msg;
+        const meta = document.createElement('p'); meta.className = 'meta';
+        meta.textContent = `${w.name || 'Ẩn danh'} · ${w.come || ''} · ${fmt(w.t)}`;
+        el.append(m, meta); list.append(el);
+      });
+    } catch (err) { boxMsg.textContent = 'Không mở được hộp thư, thử lại sau nha.'; }
+  });
+}
+</script>
+</body>
+</html>
