@@ -458,7 +458,7 @@ textarea.inp{min-height:96px;resize:vertical;font-family:"Patrick Hand",cursive;
     pStamp.textContent = stamp;
   };
   nm.addEventListener('input', render); msg.addEventListener('input', render);
-  const pTo = $('#pTo'), TO_DEFAULT = 'Gửi Thuỳ Dương,';
+  const pTo = $('#pTo'), TO_DEFAULT = 'Gửi Dương,';
   if (pTo.contentEditable !== 'plaintext-only') pTo.contentEditable = 'true';
   pTo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pTo.blur(); } });
   pTo.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData.getData('text') || '').replace(/\s+/g, ' ')); });
